@@ -155,15 +155,18 @@ Start with $10.
 - Absorbing states
 - Expected stopping time
 
+### Progress
+The bankroll Markov chain (`markov_chain_simulation.py`) now has an exact answer: it moves probability between levels once per round and compares the result with the simulation. The coin-streak (HH) tasks below are still to do.
+
 ### Tasks
 - [ ] Build coin-streak Monte Carlo simulation
 - [ ] Estimate average flips needed for HH
-- [ ] Learn Markov chain states
+- [x] Learn Markov chain states
 - [ ] Draw the state diagram
 - [ ] Build the transition matrix
 - [ ] Derive expected-value equations
 - [ ] Solve for the theoretical expected number of flips
-- [ ] Compare theoretical and simulated results
+- [x] Compare theoretical and simulated results (bankroll chain in `markov_chain_simulation.py`)
 - [ ] Extend from HH to HHH or another pattern
 
 ---
