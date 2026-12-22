@@ -127,11 +127,11 @@ Start with $10.
 - Compare positive, negative, and zero expected value
 
 ### Tasks
-- [ ] Build one random walk
-- [ ] Add upper and lower stopping boundaries
-- [ ] Run thousands of complete walks
-- [ ] Estimate probability of reaching each boundary
-- [ ] Calculate average stopping time
+- [x] Build one random walk
+- [x] Add upper and lower stopping boundaries
+- [x] Run thousands of complete walks
+- [x] Estimate probability of reaching each boundary
+- [x] Calculate average stopping time
 - [ ] Calculate average profit/loss
 - [ ] Compare fair and biased walks
 - [ ] Plot several example paths
