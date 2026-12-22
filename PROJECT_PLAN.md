@@ -202,6 +202,29 @@ The bankroll Markov chain (`markov_chain_simulation.py`) now has an exact answer
 
 ---
 
+## 7. Card Clue Game (`interesting_problem_simulation.py`)
+
+### Goals
+- Compare three strategies: no clues, one $1 clue, two $1 clues
+- Estimate each strategy's expected profit with Monte Carlo
+- Calculate the exact expected profit and compare
+
+### Math / Stats Concepts
+- Expected value
+- Variance
+- Permutations (ordered choices without replacement)
+- Value of information (does a clue pay for its cost?)
+
+### Tasks
+- [x] Simulate the three strategies
+- [x] Reference layout: `main()`, input validation, plot saved to `images/`
+- [x] Explain the game and show one sample round
+- [x] Calculate exact expected values with `itertools.permutations`
+- [x] Compare simulated and exact values in a table
+- [x] Plot running average profit for all three strategies
+
+---
+
 # Project-Wide Improvements
 
 ## Visualizations
