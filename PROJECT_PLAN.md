@@ -1,7 +1,7 @@
 # Monte Carlo Project Plan
 
 ## 1. Dice Sum Simulation
-**Status:** In Progress / Mostly Complete
+**Status:** Complete
 
 ### Goals
 - Simulate rolling two six-sided dice
@@ -54,9 +54,9 @@
 - Probability of drawing two cards of the same suit
 
 ### Tasks
-- [ ] Represent a deck of 52 cards
+- [x] Represent a deck of 52 cards
 - [ ] Simulate one-card draws
-- [ ] Simulate multiple draws without replacement
+- [x] Simulate multiple draws without replacement
 - [x] Calculate theoretical probability
 - [x] Compare simulated and theoretical results
 - [x] Add visualization
@@ -64,40 +64,7 @@
 
 ---
 
-## 3. Binomial Coin Simulation
-
-### Goals
-- Simulate repeated groups of coin flips
-- Count the number of heads in each experiment
-- Compare the simulated distribution with the theoretical binomial distribution
-
-### Math / Stats Concepts
-- Binomial distribution
-- Combinations
-- Expected value
-- Variance
-- Standard deviation
-- Probability distributions
-
-### Example Experiment
-Flip a fair coin 20 times and record the number of heads.
-
-Repeat this experiment thousands of times.
-
-### Tasks
-- [ ] Build basic coin flip function
-- [ ] Simulate groups of multiple flips
-- [ ] Record number of heads per experiment
-- [ ] Learn and implement the binomial probability formula
-- [ ] Calculate theoretical expected value
-- [ ] Calculate theoretical variance
-- [ ] Calculate standard deviation
-- [ ] Compare theoretical and simulated statistics
-- [ ] Add histogram of outcomes
-
----
-
-## 4. Random Walk / Gambler's Ruin
+## 3. Random Walk / Gambler's Ruin
 
 ### Goals
 - Simulate a value changing over time based on random outcomes
@@ -133,45 +100,136 @@ Start with $10.
 - [x] Estimate probability of reaching each boundary
 - [x] Calculate average stopping time
 - [ ] Calculate average profit/loss
-- [ ] Compare fair and biased walks
+- [x] Compare fair and biased walks (fair, European and American wheels)
 - [ ] Plot several example paths
 - [ ] Plot stopping-time distribution
 
 ---
 
-## 5. Coin Streak Simulation + Markov Chain
+## 4. Bankroll Markov Chain (`markov_chain_simulation.py`)
 
 ### Goals
-- Simulate the number of flips needed to reach a streak such as HH
-- Solve the same problem mathematically with a Markov chain
-- Compare the theoretical result with Monte Carlo
+- Model a bankroll moving between levels (Broke, Low, Medium, High, Goal)
+- Calculate the exact chance of each ending by moving probability between levels
+- Compare the exact result with Monte Carlo
 
 ### Math / Stats Concepts
-- Conditional probability
-- Conditional expectation
 - States
 - Transition probabilities
 - Markov chains
 - Absorbing states
 - Expected stopping time
 
-### Progress
-The bankroll Markov chain (`markov_chain_simulation.py`) now has an exact answer: it moves probability between levels once per round and compares the result with the simulation. The coin-streak (HH) tasks below are still to do.
+### Tasks
+- [x] Learn Markov chain states
+- [x] Calculate exact probabilities round by round
+- [x] Compare theoretical and simulated results
+- [x] Plot convergence
+---
+
+## 5. Card Clue Game (`interesting_problem_simulation.py`)
+
+### Goals
+- Compare three strategies: no clues, one $1 clue, two $1 clues
+- Estimate each strategy's expected profit with Monte Carlo
+- Calculate the exact expected profit and compare
+
+### Math / Stats Concepts
+- Expected value
+- Variance
+- Permutations (ordered choices without replacement)
+- Value of information (does a clue pay for its cost?)
+
+### Tasks
+- [x] Simulate the three strategies
+- [x] Reference layout: `main()`, input validation, plot saved to `images/`
+- [x] Explain the game and show one sample round
+- [x] Calculate exact expected values with `itertools.permutations`
+- [x] Compare simulated and exact values in a table
+- [x] Plot running average profit for all three strategies
+---
+
+# Project-Wide Improvements
+
+## Visualizations
+- [x] Add Matplotlib
+- [ ] Create consistent graph formatting
+- [x] Show simulated vs theoretical results
+- [x] Show convergence as simulation count increases
+- [ ] Show probability distributions
+
+## Code Quality
+- [x] Use consistent Python naming conventions
+- [x] Add comments where useful
+- [x] Organize simulations into separate files
+- [x] Add input validation
+- [ ] Reduce repeated code where possible
+- [ ] Test edge cases
+
+## GitHub / Documentation
+- [x] Finish README
+- [x] Keep PROJECT_PLAN updated
+- [ ] Commit after meaningful milestones
+- [x] Add explanation of math behind each simulation
+- [x] Add example outputs and graphs to README
+- [ ] Write final project summary
+---
+
+# Future work
+
+## Binomial Coin Simulation
+
+### Goals
+- Simulate repeated groups of coin flips
+- Count the number of heads in each experiment
+- Compare the simulated distribution with the theoretical binomial distribution
+
+### Math / Stats Concepts
+- Binomial distribution
+- Combinations
+- Expected value
+- Variance
+- Standard deviation
+- Probability distributions
+
+### Example Experiment
+Flip a fair coin 20 times and record the number of heads.
+
+Repeat this experiment thousands of times.
+
+### Tasks
+- [ ] Build basic coin flip function
+- [ ] Simulate groups of multiple flips
+- [ ] Record number of heads per experiment
+- [ ] Learn and implement the binomial probability formula
+- [ ] Calculate theoretical expected value
+- [ ] Calculate theoretical variance
+- [ ] Calculate standard deviation
+- [ ] Compare theoretical and simulated statistics
+- [ ] Add histogram of outcomes
+
+---
+
+## Coin Streak (HH) + Markov Chain
+
+### Goals
+- Simulate the number of flips needed to reach a streak such as HH
+- Solve the same problem mathematically with a Markov chain
+- Compare the theoretical result with Monte Carlo
 
 ### Tasks
 - [ ] Build coin-streak Monte Carlo simulation
 - [ ] Estimate average flips needed for HH
-- [x] Learn Markov chain states
 - [ ] Draw the state diagram
 - [ ] Build the transition matrix
 - [ ] Derive expected-value equations
 - [ ] Solve for the theoretical expected number of flips
-- [x] Compare theoretical and simulated results (bankroll chain in `markov_chain_simulation.py`)
+- [ ] Compare theoretical and simulated results
 - [ ] Extend from HH to HHH or another pattern
 
 ---
 
-## 6. Financial Monte Carlo Simulation
+## Financial Monte Carlo Simulation
 
 ### Goals
 - Apply concepts from the earlier simulations to finance
@@ -202,50 +260,6 @@ The bankroll Markov chain (`markov_chain_simulation.py`) now has an exact answer
 
 ---
 
-## 7. Card Clue Game (`interesting_problem_simulation.py`)
+## Card Clue Game Tidy-up
 
-### Goals
-- Compare three strategies: no clues, one $1 clue, two $1 clues
-- Estimate each strategy's expected profit with Monte Carlo
-- Calculate the exact expected profit and compare
-
-### Math / Stats Concepts
-- Expected value
-- Variance
-- Permutations (ordered choices without replacement)
-- Value of information (does a clue pay for its cost?)
-
-### Tasks
-- [x] Simulate the three strategies
-- [x] Reference layout: `main()`, input validation, plot saved to `images/`
-- [x] Explain the game and show one sample round
-- [x] Calculate exact expected values with `itertools.permutations`
-- [x] Compare simulated and exact values in a table
-- [x] Plot running average profit for all three strategies
-
----
-
-# Project-Wide Improvements
-
-## Visualizations
-- [ ] Add Matplotlib
-- [ ] Create consistent graph formatting
-- [ ] Show simulated vs theoretical results
-- [ ] Show convergence as simulation count increases
-- [ ] Show probability distributions
-
-## Code Quality
-- [ ] Use consistent Python naming conventions
-- [ ] Add comments where useful
-- [ ] Organize simulations into separate files
-- [ ] Add input validation
-- [ ] Reduce repeated code where possible
-- [ ] Test edge cases
-
-## GitHub / Documentation
-- [ ] Finish README
-- [ ] Keep PROJECT_PLAN updated
-- [ ] Commit after meaningful milestones
-- [ ] Add explanation of math behind each simulation
-- [ ] Add example outputs and graphs to README
-- [ ] Write final project summary
+- [ ] Tidy up `interesting_problem_simulation.py`

@@ -130,8 +130,12 @@ def theoretical_probability(money_start, money_goal, bet, red_pockets, total_poc
         # Fair wheel (p = 1/2): r would be 1 and the formula below would be 0/0.
         return start_units / goal_units * 100
 
-    r = (1 - p) / p
-    return (1 - r ** start_units) / (1 - r ** goal_units) * 100
+    # q = p / (1 - p) is below 1 on an unfair wheel, so q ** n shrinks towards 0
+    # instead of growing past the largest float (which raised OverflowError for
+    # big goals like $10,000 with $1 bets). Same formula as (1 - r**s) / (1 - r**g)
+    # with r = 1 / q, just multiplied top and bottom by q ** goal.
+    q = p / (1 - p)
+    return (q ** (goal_units - start_units) - q ** goal_units) / (1 - q ** goal_units) * 100
 
 
 def get_int_input(prompt, min_value, max_value=None):
